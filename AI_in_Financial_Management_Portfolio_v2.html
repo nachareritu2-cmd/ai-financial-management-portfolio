@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>AI in Financial Management | Digital Portfolio</title>
+<meta content="A digital portfolio on artificial intelligence in financial management with three entries (invoice automation with RPA, the Apple Card credit-limit case and generative AI in finance) and a reflective summary. Includes workflow diagrams, tables, charts and a SWOT analysis in separate tabbed pages with a dark header and top menu. Also called a student e-portfolio or reflective portfolio." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Portfolio redesign: editorial academic style, original content retained */
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#17233b;--muted:#66738a;--line:#e2e8f0;--nav:#101b32;--blue:#315b86;--blue2:#5d83a8;--teal:#5b9b98;--soft:#eaf1f6;--shadow:0 14px 38px rgba(20,39,65,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;padding-left:252px;background:var(--bg);color:var(--ink);font:15.5px/1.78 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.025em}
+nav{position:fixed;inset:0 auto 0 0;width:252px;z-index:20;background:var(--nav);display:flex;flex-direction:column;gap:8px;padding:34px 20px;overflow:auto;box-shadow:6px 0 28px rgba(13,27,49,.10)}
+nav strong{color:#fff;font:600 1.12rem/1.45 "Source Serif 4",Georgia,serif;margin:0 0 32px 8px}
+nav strong:before{content:"AI";display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:14px;background:linear-gradient(140deg,#79a8bb,#3d668a);color:#fff;font:700 16px Inter,sans-serif;letter-spacing:.04em}
+nav a{color:#bdcad8;text-decoration:none;font-size:13px;font-weight:600;padding:10px 13px;border-radius:8px;transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible{background:#263b55;color:#fff;outline:none}
+.hero{position:relative;overflow:hidden;color:#fff;padding:82px clamp(28px,6vw,78px) 48px;background:radial-gradient(ellipse at 85% 8%,rgba(111,166,181,.28),transparent 34%),linear-gradient(125deg,#12243a 0%,#234665 58%,#396b7b 100%)}
+.hero>div{max-width:1080px;margin:auto}.hero h1{max-width:850px;font-size:clamp(2.4rem,5vw,4.35rem);line-height:1.08;margin:0 0 18px;font-weight:650}.hero p{max-width:690px;color:#dce8ef;font-size:1.08rem;line-height:1.75;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.btns a{padding:10px 18px;border-radius:6px;font-size:13px;font-weight:700;text-decoration:none;transition:transform .2s}.btns .b1{background:#fff;color:#18334b}.btns .b2{border:1px solid #a9c3d1;color:#fff}.btns a:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}.stats a{padding:5px 14px;border-left:2px solid #82b5b3;color:#d4e1e9;text-decoration:none;font-size:12px;line-height:1.55}.stats a:first-child{margin-left:0}.stats b{display:block;color:#fff;font-size:13px;margin-bottom:4px}.stats a:hover{color:#fff}
+section{padding:68px clamp(25px,6vw,78px);border-top:1px solid var(--line);background:var(--paper)}section:nth-of-type(even){background:#f0f4f7}section>*{max-width:1050px;margin-left:auto;margin-right:auto}section>p{max-width:920px;margin-top:0;margin-bottom:1.05em}#overview>p:first-of-type{font-size:1.12rem;line-height:1.8;color:#34465c}
+h2{font-size:clamp(1.9rem,3.2vw,2.7rem);line-height:1.15;color:#1d3852;margin:0 auto .5em}h3{font-size:1.42rem;line-height:1.25;color:#244967;margin:1.7em auto .65em;max-width:1050px}h4{font-size:1.1rem;margin:.3em 0 .65em}
+.eh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;font-size:12px;color:var(--muted);margin:-.1em auto 1.3em;max-width:1050px}.badge{background:#e4eef3;color:#28516c;border-radius:4px;padding:5px 10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.tag{display:inline-block;background:#eaf1f4;color:#315b70;border:1px solid #d7e4e9;border-radius:4px;padding:5px 11px;margin:5px 6px 0 0;font-size:12px;font-weight:650}
+.entry-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);grid-template-areas:"intro intro" "application critical" "conclusion conclusion";gap:20px;align-items:start;margin-top:22px;max-width:1160px}
+.entry-part{min-width:0;background:#fff;border:1px solid #dce5eb;border-radius:10px;padding:23px 25px;box-shadow:0 5px 20px rgba(24,47,68,.045)}.entry-part.application{grid-area:application}.entry-part.introduction{grid-area:intro;background:#eaf1f5;border-color:#dce7ec}.entry-part.conclusion{grid-area:conclusion;background:#f2f7f6;border-left:4px solid var(--teal)}.entry-part.critical{grid-area:critical;background:#fff;border-top:3px solid #6f91a5}
+.entry-part h3{font-size:1.28rem;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #dce5eb;color:#234966}.entry-part p:last-child{margin-bottom:0}.entry-part figure{max-width:100%;margin:18px 0}.entry-part .concl{margin:0;padding:0;border:0;background:transparent;box-shadow:none}.entry-part .concl h3{margin:0 0 12px}
+.concl{background:#f2f7f6;border:1px solid #d8e8e4;border-left:4px solid var(--teal);border-radius:9px;padding:18px 22px;margin:28px auto 0;max-width:1050px;box-shadow:none}.concl h3{margin:.2em 0 .4em}.concl p{max-width:75ch}
+figure{max-width:1050px;margin:28px auto 0;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:var(--shadow)}figcaption{padding:11px 16px;font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);background:#f7f9fa}figcaption b{color:var(--ink)}
+.bar{background:#203e58;color:#fff;padding:11px 16px;font-size:12px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.bar i{font-style:normal;font-size:10px;background:#42637c;border-radius:4px;padding:3px 8px;color:#edf5f8}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}.kpis div{background:#fff;padding:16px}.kpis b{display:block;font-size:1.5rem;font-family:"Source Serif 4",Georgia,serif;color:#2d617c}.kpis span{font-size:11px;color:var(--muted)}.chart{padding:15px 18px;overflow-x:auto}.chart svg{width:100%;min-width:420px;height:auto}
+ol.tl{list-style:none;margin:0;padding:20px 17px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}ol.tl li{border-top:3px solid var(--blue2);padding:10px 9px 2px;font-size:12px;line-height:1.55;background:#f5f8fa;border-radius:0 0 6px 6px}ol.tl b{display:block;color:#315b78;font-size:13px;margin-bottom:5px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:20px 17px}.flow div{border:1px solid #d9e4e9;border-radius:7px;padding:14px 10px;font-size:12px;line-height:1.5;position:relative;text-align:center;background:#f7fafb;display:flex;align-items:center;justify-content:center}.flow div+div:before{content:"→";position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:#527e98;font-weight:800;font-size:17px}.flow .chk{background:#e7f1f1;border:2px solid #6b9e9c;font-weight:700;color:#285c60}
+.swot,.sw4{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);font-size:12px;line-height:1.6}.swot div,.sw4 .q{background:#fff;padding:17px 19px}.swot b{color:#416f80}.sw4 h4{color:#315c77}.sw4 .q ul{margin:0;padding-left:20px}.rk{display:inline-block;border-radius:4px;padding:3px 9px;font-size:11px;font-weight:700}.rk.l{background:#e2f2eb;color:#28634b}.rk.m{background:#fff2d9;color:#80601c}.rk.h{background:#f8e7e9;color:#914451}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}.tbl th{text-align:left;background:#eaf1f5;color:#2b5069;padding:11px 13px;font-size:11px;letter-spacing:.02em}.tbl td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}.tbl tr:nth-child(even) td{background:#f8fafb}
+footer{background:#101d30;color:#c6d2dd;margin:0;padding:28px 20px;font-size:12px;text-align:center;line-height:1.9}footer a{color:#fff}
+@media(max-width:980px){body{padding-left:0}nav{position:sticky;inset:0 0 auto;width:100%;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px;padding:9px 14px;border-bottom:1px solid #2a3c50}nav strong{margin:0 auto 0 0;font-size:.92rem}nav strong:before{display:none}nav a{font-size:11px;padding:7px 9px}.hero{padding:54px 26px 38px}section{padding:52px 26px}}
+@media(max-width:720px){.entry-layout{grid-template-columns:1fr;grid-template-areas:"intro" "application" "critical" "conclusion";gap:13px}.entry-part{padding:19px}.stats{grid-template-columns:1fr 1fr;row-gap:15px}.flow{grid-template-columns:1fr 1fr}.flow div+div:before{display:none}ol.tl{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){nav strong{display:none}.hero h1{font-size:2.25rem}.stats{grid-template-columns:1fr 1fr}.swot,.sw4{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.entry-part{padding:16px}section{padding:42px 17px}}
+@media print{@page{size:A4;margin:14mm}body{padding:0;background:#fff;font-size:10pt;line-height:1.5}nav{display:none}.hero{padding:24mm 15mm 13mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero h1{font-size:28pt}.stats{grid-template-columns:repeat(4,1fr)}section{padding:13mm 0;border:0;background:#fff!important;break-before:page}section:first-of-type{break-before:auto}.entry-layout{grid-template-columns:1.1fr .9fr;grid-template-areas:"intro intro" "application critical" "conclusion conclusion";gap:8px}.entry-part{padding:12px;box-shadow:none;break-inside:auto}.entry-part figure,figure,.concl{break-inside:avoid;box-shadow:none}h2{font-size:21pt;break-after:avoid}h3{font-size:14pt;break-after:avoid}.bar,.badge,.flow .chk,.kpis,.tbl th,.sw4 .q,.flow div,ol.tl li{print-color-adjust:exact;-webkit-print-color-adjust:exact}footer{background:#fff!important;color:#333!important;border-top:1px solid #ddd}footer a{color:#333}}
+
+
+.references-section{max-width:1100px;margin:42px auto 60px;padding:34px clamp(22px,4vw,48px);background:var(--paper,#fff);border:1px solid var(--line,#e2e8f0);border-radius:16px;box-shadow:var(--shadow,0 14px 38px rgba(20,39,65,.07))}
+.references-section h2{margin:0 0 14px}
+.reference-intro{color:var(--muted,#66738a);font-size:.94rem}
+.reference-list{padding-left:24px}
+.reference-list li{padding:0 0 13px 6px;overflow-wrap:anywhere}
+.reference-list a{color:var(--blue,#315b86)}
+@media print{.references-section{box-shadow:none;break-before:page}}
+
+/* single reading column: no empty columns, one shared left edge */
+section>*,.hero>div,section>p,section>.eh,section>h3{max-width:920px;margin-left:auto;margin-right:auto}
+.entry-layout{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+.entry-part figure{margin:22px 0 0}
+section p{overflow-wrap:break-word}
+.references-section{max-width:none;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:68px clamp(25px,6vw,78px)}
+@media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}section,.references-section{padding:40px 16px}.entry-part{padding:16px 14px}}
+@media print{.entry-layout{display:block}.entry-part{margin-bottom:8px}section{break-before:auto}figure,.concl{break-inside:avoid}.references-section{padding:13mm 0}}
+
+/* portfolio layout */
+:root{--bg:#eef2f6}
+html{scroll-padding-top:60px}
+body{padding:0;line-height:1.65}
+nav{position:sticky;inset:0 0 auto;width:auto;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:10px max(16px,calc((100% - 960px)/2));box-shadow:0 3px 14px rgba(13,27,49,.18)}
+nav strong{margin:0 auto 0 0;font-size:1rem}nav strong:before{display:none}
+nav a{font-size:13px;padding:6px 11px}
+nav a[aria-current]{background:#fff;color:#14263f}
+.hero{padding:40px 20px 28px}.hero h1{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:10px}.hero p{margin-bottom:18px}
+.stats{gap:10px;margin-top:24px;padding:0;border:0}
+.stats a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-top:3px solid #82b5b3;border-radius:8px;padding:12px 14px}
+main{max-width:960px;margin:20px auto;padding:0 14px}
+main section,main section:nth-of-type(even){background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:28px clamp(16px,4vw,40px);margin:0 0 18px}
+main section>*{max-width:none!important;margin-left:0;margin-right:0}
+h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 10px;padding-bottom:10px;border-bottom:3px solid var(--teal)}
+h3{font-size:1.25rem;margin:22px 0 8px}
+section p{margin:0 0 12px}.eh{margin:0 0 14px}
+.entry-layout{gap:0;margin:0}
+.entry-part,.entry-part.introduction,.entry-part.conclusion,.entry-part.critical{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 18px}
+.entry-part h3,.entry-part .concl h3{font-size:1.25rem;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.entry-part.conclusion .concl{background:#f2f7f6;border-left:4px solid var(--teal);border-radius:8px;padding:16px 18px}
+figure,.entry-part figure{margin:16px 0 0;box-shadow:none}
+ol.tl{padding:14px}.flow{padding:16px 14px}.chart{padding:12px 14px}
+footer{padding:20px}
+#overview,#references{--ac:#315b86;--tint:#eaf1f8}#entry1{--ac:#1f7a74;--tint:#e6f3f1}#entry2{--ac:#8a4f7d;--tint:#f5ecf3}#entry3{--ac:#4a55a8;--tint:#ecedf9}#reflection{--ac:#9a6324;--tint:#f8f0e5}
+main section,main section:nth-of-type(even){border-top:6px solid var(--ac)}
+main section>h2{margin:-28px calc(-1 * clamp(16px,4vw,40px)) 16px;padding:28px clamp(16px,4vw,40px) 22px;background:var(--tint);color:var(--ac);border:0}
+main .badge{background:var(--ac);color:#fff;border-radius:20px;padding:4px 12px}
+main section>h3,main .entry-part h3,main .entry-part .concl h3{display:flex;align-items:center;gap:10px;color:var(--ac);font-size:1.4rem;border:0;padding:0}
+main section>h3:before,main .entry-part h3:before{content:"";flex:none;width:6px;height:1.1em;border-radius:3px;background:var(--ac)}
+main .introduction p{font-family:"Source Serif 4",Georgia,serif;font-size:1.13rem;line-height:1.7;color:#2b3c55}
+main .entry-part.conclusion .concl{background:var(--tint);border-left-color:var(--ac)}
+main figcaption b{color:var(--ac)}
+.sw4 h4 span{display:inline-block;width:24px;height:24px;line-height:24px;margin-right:8px;border-radius:5px;background:#e4eef3;text-align:center;font:700 12px Inter,sans-serif}
+@media(max-width:600px){nav strong{display:block;width:100%}nav a{font-size:12px;padding:5px 8px}main{padding:0 8px}.stats{grid-template-columns:1fr 1fr}}
+@media screen{.tabs main>section:not(.on),.tabs:not(.home) .hero{display:none}}
+@media print{nav{display:none}main{max-width:none;margin:0;padding:0}main section,main section:nth-of-type(even){border:0;box-shadow:none;padding:0;margin:0;break-before:page}}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio sections"><strong>Ritu Panchal · Digital Portfolio</strong><a href="#overview">Overview</a><a href="#entry1">Entry 1</a><a href="#entry2">Entry 2</a><a href="#entry3">Entry 3</a><a href="#reflection">Reflection</a><a href="#references">References</a></nav>
+<header class="hero"><div>
+<h1>Artificial Intelligence in Financial Management</h1>
+<p>A digital portfolio on how AI and digital tools can support financial decision-making, business performance and responsible management.</p>
+<div class="btns"><a class="b1" href="#entry1">View my entries</a><a class="b2" href="#reflection">Read my reflection</a></div>
+<div class="stats"><a href="#entry1"><b>Entry 1</b>Invoice automation</a><a href="#entry2"><b>Entry 2</b>Apple Card case</a><a href="#entry3"><b>Entry 3</b>Generative AI in finance</a><a href="#reflection"><b>Reflection</b>Learning and next steps</a></div>
+</div></header>
+<main>
+<section id="overview">
+<h2>Portfolio overview</h2>
+<p>Within the financial sector, artificial intelligence is now also being utilised to analyse, predict and automate processes. There are three elements within this digital environment – a digital business insight (relating to AI and financial services), a situation (the Apple credit card spending limit debacle) and an artefact (AI driven billing). Below is my analysis of my learning.</p>
+<p>Whilst digital technology can improve both the efficiency and efficacy of financial services provision, high quality data, people, openness and strong company governance are also key factors.</p>
+<p><span class="tag">Process automation</span><span class="tag">Algorithmic fairness</span><span class="tag">Generative AI</span><span class="tag">Responsible management</span></p>
+</section>
+<section id="entry1">
+<h2>Entry 1: Automating invoice processing with RPA and AI</h2>
+<div class="eh"><span class="badge">Entry 1</span><span>Tool or concept application</span><span>about 374 words</span></div><div class="entry-layout"><div class="entry-part introduction"><h3>Introduction</h3>
+<p>The majority of SMEs must manually enter invoice information into their financial management software from emails and PDF documents. This is a laborious procedure that is prone to mistakes and takes a lot of time. The use of robotic process automation (RPA) and AI document analytics in a fictional retail company (Northgate Home Goods) will be demonstrated and discussed in this entry (Coita et al., 2026).</p>
+</div><div class="entry-part application"><h3>Application / analysis</h3>
+<p>The invoice automation process is demonstrated in figure 1. Email invoices are received and a ‘bot’ stores them. The artificial intelligence will be used in recognizing key data such as supplier, date, invoice number and value. The ‘bot’ then compares this data with both purchase order and list of approved suppliers. Quality invoices are then entered in the accounting system and wait to be approved. Poor quality ones are then sent to a finance clerk. The employees are able to focus on handling exceptions and not entering data manually (Figures 3 and 4). In the example in Figure 2, 357 out of 420 invoices per month are handled automatically and the processing time is reduced from 12 minutes to less than 3 minutes. Because of high structuring of the process, large volume and being the basis of other processes like cash flow projections, this tool has been chosen.</p>
+<figure class="wide">
+<div class="flow"><div>Invoice arrives by email</div><div>AI reads supplier, date and amount</div><div>Robot checks the purchase order</div><div class="chk">Match: post for approval. Unclear: send to a clerk</div></div>
+<figcaption><b>Figure 1.</b> Invoice automation workflow for Northgate Home Goods, a fictional retailer (author’s diagram).</figcaption>
+</figure>
+<figure>
+<div class="bar">Monthly results (illustrative mock-up)<i>Period: one month</i></div>
+<div class="kpis"><div><b>420</b><span>Invoices received</span></div><div><b>357</b><span>Processed automatically (85%)</span></div><div><b>63</b><span>Sent to exceptions (15%)</span></div><div><b>2.8 min</b><span>Routine handling (was about 12)</span></div></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:16px">
+<svg aria-label="Donut chart: 85 percent of invoices processed automatically, 15 percent sent to exceptions" height="140" role="img" viewbox="0 0 120 120" width="140"><g fill="none" stroke-width="22" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="40" stroke="#4f46e5" stroke-dasharray="213.6 251.3"></circle><circle cx="60" cy="60" r="40" stroke="#e11d74" stroke-dasharray="37.7 251.3" stroke-dashoffset="-213.6"></circle></g></svg>
+<ul style="list-style:none;margin:0;padding:0;font-size:15px"><li><span style="color:#4f46e5">■</span> Processed automatically: 357 invoices</li><li><span style="color:#e11d74">■</span> Sent to the clerk: 63 invoices</li></ul></div>
+<figcaption><b>Figure 2.</b> Mock-up of results after automation. All figures are fictional and for illustration only.</figcaption>
+</figure>
+<figure class="wide">
+<div class="chart"><svg aria-label="Mock-up of an automation studio showing the invoice workflow, activity list and properties panel" role="img" style="min-width:640px" viewbox="0 0 900 470"><rect fill="#f3f2f1" height="470" width="900"></rect><rect fill="#fff" height="26" width="900"></rect><rect fill="#fa4616" height="12" rx="2" width="12" x="10" y="7"></rect><text fill="#323130" font-size="11" font-weight="400" text-anchor="middle" x="450" y="17">InvoiceBot: automation studio (mock-up)</text><rect fill="#fff" height="26" stroke="#e1dfdd" width="900" y="26"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="start" x="16" y="43">Design</text><text fill="#201f1e" font-size="11" font-weight="400" text-anchor="start" x="86" y="43">Debug</text><text fill="#201f1e" font-size="11" font-weight="400" text-anchor="start" x="156" y="43">Run</text><text fill="#201f1e" font-size="11" font-weight="400" text-anchor="start" x="226" y="43">Publish</text><rect fill="#fa4616" height="3" width="40" x="14" y="49"></rect><rect fill="#fff" height="388" stroke="#e1dfdd" width="160" y="52"></rect><text fill="#323130" font-size="11" font-weight="700" text-anchor="start" x="12" y="72">Activities</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="84"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="93">Mail</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="110"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="119">Document Understanding</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="136"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="145">Data validation</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="162"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="171">Excel</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="188"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="197">Orchestrator</text><rect fill="#c8c6c4" height="10" rx="2" width="10" x="10" y="214"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="28" y="223">Error handling</text><rect fill="#fff" height="36" rx="6" stroke="#4f46e5" stroke-width="1.5" width="220" x="320" y="64"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="430" y="86">Get invoice emails</text><rect fill="#fff" height="36" rx="6" stroke="#4f46e5" stroke-width="1.5" width="220" x="320" y="120"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="430" y="142">Extract data with AI</text><rect fill="#fff" height="36" rx="6" stroke="#4f46e5" stroke-width="1.5" width="220" x="320" y="176"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="430" y="198">Validate against purchase order</text><line stroke="#605e5c" x1="430" x2="430" y1="100" y2="120"></line><line stroke="#605e5c" x1="430" x2="430" y1="156" y2="176"></line><line stroke="#605e5c" x1="430" x2="430" y1="212" y2="232"></line><polygon fill="#eceafd" points="430,232 520,268 430,304 340,268" stroke="#4f46e5" stroke-width="1.5"></polygon><text fill="#201f1e" font-size="10" font-weight="600" text-anchor="middle" x="430" y="272">Confidence 90% or more?</text><line stroke="#605e5c" x1="340" x2="270" y1="268" y2="268"></line><line stroke="#605e5c" x1="270" x2="270" y1="268" y2="330"></line><line stroke="#605e5c" x1="520" x2="590" y1="268" y2="268"></line><line stroke="#605e5c" x1="590" x2="590" y1="268" y2="330"></line><text fill="#4f46e5" font-size="10" font-weight="700" text-anchor="middle" x="305" y="262">Yes</text><text fill="#e11d74" font-size="10" font-weight="700" text-anchor="middle" x="555" y="262">No</text><rect fill="#fff" height="36" rx="6" stroke="#4f46e5" stroke-width="1.5" width="180" x="180" y="330"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="270" y="352">Post to accounting system</text><rect fill="#fdf0f6" height="36" rx="6" stroke="#e11d74" stroke-width="1.5" width="180" x="500" y="330"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="590" y="352">Send to exception queue</text><rect fill="#fff" height="30" rx="6" stroke="#4f46e5" stroke-width="1.5" width="180" x="340" y="396"></rect><text fill="#201f1e" font-size="11" font-weight="600" text-anchor="middle" x="430" y="415">End process</text><line stroke="#605e5c" x1="270" x2="270" y1="366" y2="380"></line><line stroke="#605e5c" x1="270" x2="430" y1="380" y2="380"></line><line stroke="#605e5c" x1="590" x2="590" y1="366" y2="380"></line><line stroke="#605e5c" x1="590" x2="430" y1="380" y2="380"></line><line stroke="#605e5c" x1="430" x2="430" y1="380" y2="396"></line><rect fill="#fff" height="388" stroke="#e1dfdd" width="200" x="700" y="52"></rect><text fill="#323130" font-size="11" font-weight="700" text-anchor="start" x="712" y="72">Properties</text><text fill="#605e5c" font-size="9" font-weight="400" text-anchor="start" x="712" y="98">Activity</text><rect height="0" width="0" x="712" y="104"></rect><text fill="#323130" font-size="10" font-weight="600" text-anchor="start" x="712" y="112">Extract data with AI</text><text fill="#605e5c" font-size="9" font-weight="400" text-anchor="start" x="712" y="138">Document type</text><rect height="0" width="0" x="712" y="104"></rect><text fill="#323130" font-size="10" font-weight="600" text-anchor="start" x="712" y="152">Invoice</text><text fill="#605e5c" font-size="9" font-weight="400" text-anchor="start" x="712" y="178">Confidence threshold</text><rect height="0" width="0" x="712" y="104"></rect><text fill="#323130" font-size="10" font-weight="600" text-anchor="start" x="712" y="192">90%</text><text fill="#605e5c" font-size="9" font-weight="400" text-anchor="start" x="712" y="218">Fields read</text><rect height="0" width="0" x="712" y="104"></rect><text fill="#323130" font-size="10" font-weight="600" text-anchor="start" x="712" y="232">Supplier, date, no., amount</text><text fill="#605e5c" font-size="9" font-weight="400" text-anchor="start" x="712" y="258">Timeout</text><rect height="0" width="0" x="712" y="104"></rect><text fill="#323130" font-size="10" font-weight="600" text-anchor="start" x="712" y="272">60 s</text><rect fill="#fff" height="30" stroke="#e1dfdd" width="900" y="440"></rect><text fill="#323130" font-size="10" font-weight="400" text-anchor="start" x="12" y="459">Output: run complete. 357 invoices posted, 63 sent to the exception queue.</text></svg></div>
+<figcaption><b>Figure 3.</b> Mock-up in the style of an automation studio, showing the robot’s steps and the 90% confidence rule. Recreated for this portfolio; it is not a screenshot of the software.</figcaption>
+</figure>
+<figure>
+<div class="bar">Exception queue: 63 items awaiting review (mock-up)</div>
+<div class="chart"><table class="tbl"><thead><tr><th>Invoice</th><th>Supplier</th><th>Issue found</th><th>AI confidence</th></tr></thead><tbody><tr><td>INV-1042</td><td>Brightway Supplies</td><td>Amount differs from purchase order</td><td>72%</td></tr><tr><td>INV-1057</td><td>Oakline Timber</td><td>Purchase order number missing</td><td>64%</td></tr><tr><td>INV-1063</td><td>Lumo Lighting</td><td>Low-quality scan</td><td>58%</td></tr><tr><td>INV-1071</td><td>Harbour Textiles</td><td>Possible duplicate invoice</td><td>91%</td></tr></tbody></table></div>
+<figcaption><b>Figure 4.</b> Mock-up of the exception queue where a finance clerk reviews invoices the robot could not clear (fictional data).</figcaption>
+</figure>
+<figure>
+<div class="chart"><svg aria-label="Illustrative comparison of manual and automated invoice handling time and monthly staff hours" role="img" viewbox="0 0 560 185"><g fill="currentColor" font-size="12"><text font-weight="700" x="0" y="16">Handling time per routine invoice</text><text x="0" y="40">Manual: 12 min</text><rect fill="#e11d74" height="22" width="230" x="0" y="46"></rect><text x="0" y="92">Automated: 2.8 min</text><rect fill="#4f46e5" height="22" width="54" x="0" y="98"></rect><text font-weight="700" x="290" y="16">Staff hours per month (420 invoices)</text><text x="290" y="40">Manual: about 84 h</text><rect fill="#e11d74" height="22" width="230" x="290" y="46"></rect><text x="290" y="92">Automated: about 16 h (exceptions only)</text><rect fill="#4f46e5" height="22" width="44" x="290" y="98"></rect><text font-size="10.5" opacity=".7" x="0" y="160">Assumes 12 minutes per manual invoice and 15 minutes per exception. Fictional figures for illustration.</text></g></svg></div>
+<figcaption><b>Figure 5.</b> Illustrative comparison of manual and automated invoice handling (assumptions stated; not measured data).</figcaption>
+</figure>
+<figure>
+<div class="bar">Control framework for the automated process (author’s design)</div><div class="chart"><table class="tbl"><thead><tr><th>Control</th><th>Purpose</th><th>Example at Northgate</th></tr></thead><tbody><tr><td>Confidence threshold</td><td>Stops uncertain readings being posted</td><td>Invoices under 90% confidence go to the queue</td></tr><tr><td>Segregation of duties</td><td>Prevents one party creating and approving a payment</td><td>Robot posts; a manager approves</td></tr><tr><td>Duplicate check</td><td>Reduces fraud and double payment</td><td>Same supplier, number and amount is flagged</td></tr><tr><td>Audit log</td><td>Provides evidence for auditors</td><td>Every robot action is time-stamped</td></tr><tr><td>Exception review</td><td>Keeps humans responsible</td><td>Clerk clears the queue each day</td></tr></tbody></table></div>
+<figcaption><b>Figure 6.</b> Key controls that make invoice automation safe to use.</figcaption>
+</figure>
+</div><div class="entry-part critical"><h3>Critical evaluation</h3>
+<p>Automated processes can enhance speed and efficiency when paying suppliers and provide staff with more time and flexibility to pursue other, more meaningful activities (for example, identifying and discussing non-standard invoice payment). Nevertheless, it is important to note that artificial intelligence can encounter problems when faced with invoices that are improperly scanned, and or have unique formatting structures. In addition to the initial implementation challenges discussed above (setting up automation is a costly process for smaller companies – it entails designing, piloting and purchasing relevant software systems), it is vital to understand that appropriate roles and responsibilities should be determined so that adequate controls exist to mitigate risk (the automated process, if misused, could open the door to fraud such as approving invoice payment processes for duplicate and/or fictitious invoices).</p>
+</div><div class="entry-part conclusion"><div class="concl"><h3>Conclusion</h3><p>As previously said, the benefits that RPA and AI may provide to a retail business are illustrated by this example of invoice automation. Everything is mostly dependent on human judgment, appropriate controls, and proper design.</p></div></div></div>
+</section>
+<section id="entry2">
+<h2>Entry 2: Algorithmic fairness and the Apple Card controversy</h2>
+<div class="eh"><span class="badge">Entry 2</span><span>Case-based analysis</span><span>about 346 words</span></div><div class="entry-layout"><div class="entry-part introduction"><h3>Introduction</h3>
+<p>A number of financial organizations are making use of computer programs to determine who gets credit as well as the amount of credit that they should be given. Even though computer programs offer many advantages such as quick and standardized decision making, some concerns have been raised about the fairness and transparency of such systems. In 2019, Apple Card (Goldman Sachs) was used as one example where the issue of the trustworthiness of algorithm based credit decisions was evaluated.</p>
+</div><div class="entry-part application"><h3>Application / analysis</h3>
+<p>The media also reported that some women had received lower credit limits than their husbands (despite having access to the same money). A New York authority began an investigation of how credit decisions were made in such cases. They found out that there was no illegal behavior. Nevertheless, it should be noted that in this specific case there were only accusations, but no facts confirming any discrimination. Users mentioned that they were not getting any clear answers regarding the decisions made via algorithms, which was exactly needed for people to know why algorithmic decisions are made (New York State Department of Financial Services, 2021).</p>
+<figure class="wide">
+<ol class="tl">
+<li><b>2019</b>Customers publicly raise concerns about credit limits</li>
+<li><b>2019–2021</b>NYDFS investigates the lending model</li>
+<li><b>2021</b>Findings published: no unlawful discrimination found</li>
+<li><b>Lessons</b>Transparency, fairness and accountability</li>
+</ol>
+<figcaption><b>Figure 7.</b> Timeline of the Apple Card controversy.</figcaption>
+</figure>
+<figure>
+<div class="swot">
+<div><b>Opaque decision process</b><br/>Customer receives only a number; no reasons given; no clear way to appeal; trust and brand reputation fall</div>
+<div><b>Explainable decision process</b><br/>Main factors explained in plain language; testing for unfair patterns; human review and complaints route; trust protected</div>
+</div>
+<figcaption><b>Figure 8.</b> Comparison of an opaque and an explainable approach to automated credit decisions (author’s analysis).</figcaption>
+</figure>
+<figure class="wide">
+<div class="flow"><div>Test the model for unfair patterns</div><div>Document and explain decisions</div><div>Offer complaints and human review</div><div class="chk">Monitor results and improve the model</div></div>
+<figcaption><b>Figure 9.</b> A repeating fairness review cycle that firms could apply to automated credit decisions (author’s analysis).</figcaption>
+</figure>
+<figure class="wide">
+<div class="flow"><div>Data: historical records may reflect past bias</div><div>Model: design choices and proxy variables</div><div>Decision: a limit or approval is produced</div><div class="chk">Customer experience: is it explained and can it be challenged?</div></div>
+<figcaption><b>Figure 10.</b> Points in an automated credit decision where bias or confusion can enter (author’s analysis).</figcaption>
+</figure>
+<figure>
+<div class="bar">Stakeholder needs in automated credit decisions</div><div class="chart"><table class="tbl"><thead><tr><th>Stakeholder</th><th>Main concern</th><th>What they need</th></tr></thead><tbody><tr><td>Customers</td><td>Fair treatment and understanding</td><td>Plain-language reasons and an appeal route</td></tr><tr><td>The firm</td><td>Reputation, cost and compliance</td><td>Testing, documentation and monitoring</td></tr><tr><td>Regulators</td><td>Lawful, non-discriminatory lending</td><td>Evidence of testing and audit trails</td></tr><tr><td>Society</td><td>Trust in financial AI</td><td>Transparency and accountability</td></tr></tbody></table></div>
+<figcaption><b>Figure 11.</b> What each stakeholder needs from an automated decision process (author’s analysis).</figcaption>
+</figure>
+</div><div class="entry-part critical"><h3>Critical evaluation</h3>
+<p>One of the important issues regarding the organizations is the effect that is created on the organization’s image due to a loss of trust by consumers in the decision making process. Bias can be introduced into automated systems not only through the usage of biased data but also in the designing of such systems – and this is not always based on gender issues. The role of ethicists is crucial in order to make sure that the AI follows the principles of transparency, explainability, and fairness. Despite the fact that introducing the AI systems is associated with high costs and additional complications for business operations – it offers protection to the organization concerning its image and compliance with regulations.</p>
+</div><div class="entry-part conclusion"><div class="concl"><h3>Conclusion</h3><p>As well as using appropriate artificial intelligence, the development of responsible AI would require firms to include a set of important principles into their activities such as fairness and transparency. These firms will also need to confirm whether the AI decision-making process is impartial and provide justifications for such decisions.</p></div></div></div>
+</section>
+<section id="entry3">
+<h2>Entry 3: Generative AI in financial management</h2>
+<div class="eh"><span class="badge">Entry 3</span><span>Digital strategy insight</span><span>about 336 words</span></div><div class="entry-layout"><div class="entry-part introduction"><h3>Introduction</h3>
+<p>The use of Generative AI (among others language-based AI) provides opportunities to generate and analyse information with minimum effort. Financial professionals normally prepare and analyse financial data. I believe that Generative AI can play an active part in this process. I intend to perform a SWOT analysis in order to assess both the potential advantages and possible pitfalls of using Generative AI (Bank of England and Financial Conduct Authority, 2024).</p>
+</div><div class="entry-part application"><h3>Application / analysis</h3>
+<p>In this way Generative AI may be leveraged to collect data and provide initial versions of reports (see Figure 12). Generative AI appears to hold promise for transforming work processes of finance professionals in that it may be possible to eliminate the need for analysts to produce reports and instead allocate time for analysis and proposing solutions. The questions we should focus on are not whether Generative AI should be adopted for use, but where, and the necessary controls in these areas.</p>
+<figure class="wide">
+<div class="flow">
+<div>Approved, non-confidential financial data</div>
+<div>AI drafts summary or commentary</div>
+<div class="chk">Finance professional checks figures and context</div>
+<div>Final management report</div>
+</div>
+<figcaption><b>Figure 12.</b> Human-in-the-loop workflow for generative AI in finance. The highlighted step is the control that manages the risk.</figcaption>
+</figure>
+<figure>
+<div class="bar">SWOT analysis: generative AI in finance</div>
+<div class="sw4"><div class="q s"><h4><span>S</span>Strengths</h4><ul><li>Faster drafting of reports and commentary</li><li>Clearer explanations of complex figures</li><li>Less repetitive work for analysts</li></ul></div><div class="q w"><h4><span>W</span>Weaknesses</h4><ul><li>Can state wrong facts or calculations</li><li>Limited understanding of company context</li><li>Quality depends on how the prompt is written</li></ul></div><div class="q o"><h4><span>O</span>Opportunities</h4><ul><li>More analyst time for judgement and strategy</li><li>Wider access to financial insight across teams</li><li>Faster reporting cycles</li></ul></div><div class="q t"><h4><span>T</span>Threats</h4><ul><li>Data protection breaches</li><li>Over-reliance on unchecked drafts</li><li>Regulatory and reputational risk</li></ul></div></div>
+<figcaption><b>Figure 13.</b> SWOT analysis of generative AI in finance (author’s analysis).</figcaption>
+</figure>
+<figure>
+<div class="chart"><svg aria-label="Risk matrix placing generative AI risks by likelihood and impact" id="rm" role="img" viewbox="0 0 320 205"></svg></div>
+<figcaption><b>Figure 14.</b> Risk matrix for generative AI in finance: lighter blue is lower priority, darker blue is higher priority (author’s judgement, for illustration).</figcaption>
+</figure>
+<figure class="wide">
+<ol class="tl"><li><b>Phase 1: Pilot</b>Use an approved tool for low-risk drafting with non-confidential data</li><li><b>Phase 2: Control</b>Set policy on permitted data, approved tools and staff training</li><li><b>Phase 3: Embed</b>Add review steps and audit trails to monthly reporting</li><li><b>Phase 4: Evaluate</b>Measure accuracy, time saved and incidents; adjust</li></ol>
+<figcaption><b>Figure 15.</b> Suggested phased adoption roadmap for a finance team (author’s proposal).</figcaption>
+</figure>
+<figure>
+<div class="chart"><svg aria-label="Hypothetical comparison: manual commentary takes 8 hours, AI-assisted drafting with review takes 3 hours" role="img" viewbox="0 0 420 120"><text fill="currentColor" font-size="12" x="8" y="22">Manual commentary</text><rect fill="#e11d74" height="18" width="240" x="150" y="9"></rect><text fill="currentColor" font-size="12" x="394" y="23">8 h</text><text fill="currentColor" font-size="12" x="8" y="62">AI draft + review</text><rect fill="#4f46e5" height="18" width="90" x="150" y="49"></rect><text fill="currentColor" font-size="12" x="244" y="63">3 h</text><text fill="currentColor" font-size="11" opacity=".7" x="8" y="104">Hypothetical hours per month for one finance analyst</text></svg></div>
+<figcaption><b>Figure 16.</b> Hypothetical example of time saved on monthly management commentary. The hours are assumptions for illustration, not measured data.</figcaption>
+</figure>
+<figure>
+<div class="bar">Generative AI use cases in finance and their risk level</div><div class="chart"><table class="tbl"><thead><tr><th>Use case</th><th>Potential benefit</th><th>Risk level</th></tr></thead><tbody><tr><td>Drafting variance commentary</td><td>Saves writing time</td><td><span class="rk m">Medium</span></td></tr><tr><td>Summarising long reports</td><td>Faster review</td><td><span class="rk m">Medium</span></td></tr><tr><td>Answering routine policy questions</td><td>Quicker staff support</td><td><span class="rk l">Low</span></td></tr><tr><td>Calculating figures or forecasts</td><td>Few safe benefits</td><td><span class="rk h">High</span></td></tr><tr><td>Handling customer data</td><td>Personalised service</td><td><span class="rk h">High</span></td></tr></tbody></table></div>
+<figcaption><b>Figure 17.</b> Use cases ranked by risk (author’s judgement, for illustration).</figcaption>
+</figure>
+</div><div class="entry-part critical"><h3>Critical evaluation</h3>
+<p>Reliability – is another important issue. Occasionally software provides inaccurate (and in some instances, false) information. Adding customer and/or business data to unapproved software will definitely lead to a violation of data rules. Again, it is always the finance professional who is accountable for any difficulties arising from such actions (Autio et al., 2024).</p><p>Whilst software does not take responsibility for any issues, alongside saving time there are further costs incurred when introducing new software (for example authorising and setting up processes to enter data – plus providing training). And again, checking outputs against trusted sources – often appears to be neglected.</p>
+</div><div class="entry-part conclusion"><div class="concl"><h3>Conclusion</h3><p>Whilst generative AI is also being used to enhance data collection, within financial sectors there appears to also be an assessment of who carries out further analysis and decision making based on this information. Validation of both data and the AI is key in ensuring these are used appropriately. Possibly validation is even more important than it initially appears. Although some view it in a particular manner, it does seem that monitoring continues to be a key function.</p></div></div></div>
+</section>
+<section id="reflection">
+<h2>Reflective summary</h2>
+<div class="eh"><span class="badge">Reflection</span><span>Reflective summary</span><span>about 356 words</span></div>
+<h3>How my understanding evolved</h3>
+<p>Prior to undertaking this module I believed that mainly AI was used to accelerate business processes. However following completion of the portfolio tasks it appears that whilst AI can analyse data quickly – there are still occasions where humans need to review (particularly where information may be ambiguous or incorrect).</p><p>I believe effective digital practice requires a combination of both technology, quality data and human involvement. The sections around ‘fairness’ and ‘generative AI’ illustrated well the importance of using correct information – and also establishing trust. Again perhaps this can be overlooked. Whilst I recognise that ensuring correct information is key – I’m not entirely clear on how best to address building trust. I am also still unsure of exactly how data validation, AI validation and decision making interact.</p>
+<figure class="wide">
+<ol class="tl"><li><b>Start of module</b>I saw AI mainly as speed and automation</li><li><b>Entry 1</b>I learned that automation needs controls and human review</li><li><b>Entries 2 and 3</b>I saw that fairness and accuracy shape trust</li><li><b>Next</b>Apply AI responsibly in my career</li></ol>
+<figcaption><b>Figure 18.</b> How my understanding developed during the portfolio (author’s reflection).</figcaption>
+</figure>
+<h3>Ethical and societal insights</h3>
+<p>In analysing Apple Card I recognised that to utilise AI effectively companies need to ensure that it is both fair and provides clear information. Even where there is no indication that unlawful discrimination has taken place, inadequate provision of information can affect customer trust. Furthermore generative AI can provide inaccurate information – and also pose data privacy concerns. Automated processes may also alter certain job roles – so again it is crucial that companies provide good information and offer support to re-train staff where appropriate. Ultimately I recognised that it was important for companies to hold themselves accountable and implement suitable processes to manage their use of AI.</p>
+<h3>Applying this in my professional future</h3>
+<p>I want to learn how to use technology to automatically perform functions and analyse information. Further I will explore and secure information identified by AI and examine how automated decisions are made – and then assess the impact such decisions have on people. In addition, I hope to gain further knowledge relating to regulations and management of Artificial Intelligence.</p>
+<figure>
+<div class="bar">Personal action plan</div><div class="chart"><table class="tbl"><thead><tr><th>Goal</th><th>Action</th><th>When</th></tr></thead><tbody><tr><td>Build automation skills</td><td>Map a finance process and build a simple workflow with an entry-level tool</td><td>Next 3 months</td></tr><tr><td>Use AI tools responsibly</td><td>Verify outputs, avoid confidential data and record how I used the tool</td><td>Ongoing</td></tr><tr><td>Strengthen governance knowledge</td><td>Read about AI regulation and fairness testing</td><td>Next 6 months</td></tr><tr><td>Develop professional experience</td><td>Seek a project or internship in finance or analytics</td><td>Within a year</td></tr></tbody></table></div>
+<figcaption><b>Figure 19.</b> Action plan for applying what I have learned.</figcaption>
+</figure>
+<p>From doing these things I have recognised that in addition to assisting with performing our work more effectively, AI can also provide a valuable tool to help support good practice when making decisions. So good practice in using digital technologies needs to include not only developing innovative ways of working and accessing appropriate data but also involving humans to assist with decision making – so that decisions are appropriately managed to ensure they are made responsibly.</p>
+</section>
+<section class="references-section" id="references"><h2>References</h2><p class="reference-intro">The following sources support factual information and discussion used in this portfolio. The invoice figures, fictional company, workflow mock-ups, charts and personal reflections are the author’s own illustrative work unless otherwise stated.</p><ol class="reference-list"><li>Autio, C., Schwartz, R., Dunietz, J., Jain, S., Stanley, M., Tabassi, E., Hall, P. and Roberts, K. (2024) <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>. NIST AI 600-1. Gaithersburg, MD: National Institute of Standards and Technology. Available at: <a href="https://doi.org/10.6028/NIST.AI.600-1" rel="noopener" target="_blank">https://doi.org/10.6028/NIST.AI.600-1</a> (Accessed: 15 December 2026).</li><li>Bank of England and Financial Conduct Authority (2024) <em>Artificial intelligence in UK financial services – 2024</em>. Available at: <a href="https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024" rel="noopener" target="_blank">https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024</a> (Accessed: 15 December 2026).</li><li>Coita, I.F., Filip, L., Peliova, J. and Popa, D. (2026) ‘Evaluation of a low-code intelligent invoice processing prototype’, <em>The Engineering Economist</em>, 71(3), pp. 267–278. Available at: <a href="https://doi.org/10.1080/0013791X.2026.2668105" rel="noopener" target="_blank">https://doi.org/10.1080/0013791X.2026.2668105</a> (Accessed: 15 December 2026).</li><li>New York State Department of Financial Services (2021) <em>Report on Apple Card Investigation</em>. March. Available at: <a href="https://www.dfs.ny.gov/system/files/documents/2021/03/rpt_202103_apple_card_investigation.pdf" rel="noopener" target="_blank">https://www.dfs.ny.gov/system/files/documents/2021/03/rpt_202103_apple_card_investigation.pdf</a> (Accessed: 15 December 2026).</li></ol></section></main>
+<footer>Digital Portfolio: AI in Financial Management<br/>Ritu Jigneshbhai Panchal<br/><a href="#overview">Back to top</a></footer>
+<script>
+
+(function(){var C=['#eaf3fb','#d3e6f6','#b4d4ef','#8fbde5','#6aa6dc'],g=document.getElementById('rm'),h='',it=[['Wrong figures',2,0],['Data leak',1,0],['Over-reliance',2,1],['Biased wording',0,1],['Tool downtime',1,2]];
+for(var i=0;i<3;i++)for(var j=0;j<3;j++){h+='<rect x="'+(60+i*80)+'" y="'+(10+j*56)+'" width="80" height="56" fill="'+C[i+2-j]+'" fill-opacity="1" stroke="currentColor" stroke-opacity=".25"/>';}
+it.forEach(function(t){h+='<text x="'+(100+t[1]*80)+'" y="'+(42+t[2]*56)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#0b1f33">'+t[0]+'</text>';});
+h+='<text x="180" y="196" text-anchor="middle" font-size="11" fill="currentColor">Likelihood (low to high)</text><text transform="translate(14 94) rotate(-90)" text-anchor="middle" font-size="11" fill="currentColor">Impact (low to high)</text>';
+g.innerHTML=h;})();
+</script>
+<script>
+(function(){var p=[].slice.call(document.querySelectorAll('main>section')),l=[].slice.call(document.querySelectorAll('nav a'));
+function show(){var id=location.hash.slice(1);if(!p.some(function(x){return x.id===id}))id='overview';
+p.forEach(function(x){x.classList.toggle('on',x.id===id)});
+l.forEach(function(a){a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+document.body.classList.toggle('home',id==='overview');window.scrollTo({top:0,behavior:'instant'})}
+document.body.classList.add('tabs');addEventListener('hashchange',show);show();addEventListener('load',function(){window.scrollTo({top:0,behavior:'instant'})})})();
+</script>
+</body>
+</html>
