@@ -102,7 +102,7 @@ main figcaption b{color:var(--ac)}
 </style>
 </head>
 <body>
-<nav aria-label="Portfolio sections"><strong>Ritu Panchal · Digital Portfolio</strong><a href="#overview">Overview</a><a href="#entry1">Entry 1</a><a href="#entry2">Entry 2</a><a href="#entry3">Entry 3</a><a href="#reflection">Reflection</a><a href="#references">References</a></nav>
+<nav aria-label="Portfolio sections"><strong>Ritu Panchal · Digital Portfolio</strong><a href="#all">Full portfolio</a><a href="#overview">Overview</a><a href="#entry1">Entry 1</a><a href="#entry2">Entry 2</a><a href="#entry3">Entry 3</a><a href="#reflection">Reflection</a><a href="#references">References</a></nav>
 <header class="hero"><div>
 <h1>Artificial Intelligence in Financial Management</h1>
 <p>A digital portfolio on how AI and digital tools can support financial decision-making, business performance and responsible management.</p>
@@ -264,10 +264,10 @@ g.innerHTML=h;})();
 </script>
 <script>
 (function(){var p=[].slice.call(document.querySelectorAll('main>section')),l=[].slice.call(document.querySelectorAll('nav a'));
-function show(){var id=location.hash.slice(1);if(!p.some(function(x){return x.id===id}))id='overview';
-p.forEach(function(x){x.classList.toggle('on',x.id===id)});
+function show(){var id=location.hash.slice(1);if(!p.some(function(x){return x.id===id}))id='all';
+p.forEach(function(x){x.classList.toggle('on',id==='all'||x.id===id)});
 l.forEach(function(a){a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-document.body.classList.toggle('home',id==='overview');window.scrollTo({top:0,behavior:'instant'})}
+document.body.classList.toggle('home',id==='overview'||id==='all');window.scrollTo({top:0,behavior:'instant'})}
 document.body.classList.add('tabs');addEventListener('hashchange',show);show();addEventListener('load',function(){window.scrollTo({top:0,behavior:'instant'})})})();
 </script>
 </body>
